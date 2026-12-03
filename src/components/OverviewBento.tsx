@@ -1,32 +1,43 @@
 import { useCursorSpotlight } from '../data/motion';
-import type { NormalizedCompany, StatusCount } from '../data/types';
-import { ExternalLinkIcon, LinkKindIcon, MailIcon } from './Icons';
+import { projectHref } from '../data/router';
+import type {
+  NormalizedCompany,
+  NormalizedProject,
+  StatusCount,
+} from '../data/types';
+import { ArrowRightIcon, ExternalLinkIcon, LinkKindIcon, MailIcon } from './Icons';
 
 interface OverviewBentoProps {
   company: NormalizedCompany;
   totalProjects: number;
-  readyCount: number;
+  readyProjects: NormalizedProject[];
   statusCounts: StatusCount[];
   activeStatus: string;
   onSelectStatus: (statusRaw: string) => void;
   sectionRef?: (el: HTMLElement | null) => void;
 }
 
+const MAX_READY_LINKS = 3;
+
 export function OverviewBento({
   company,
   totalProjects,
-  readyCount,
+  readyProjects,
   statusCounts,
   activeStatus,
   onSelectStatus,
   sectionRef,
 }: OverviewBentoProps) {
-  const orbCardRef = useCursorSpotlight<HTMLButtonElement>({
+  const orbCardRef = useCursorSpotlight<HTMLDivElement>({
     ease: 0.12,
     exportNormalized: true,
   });
   const darkCardRef = useCursorSpotlight<HTMLDivElement>({ ease: 0.15 });
   const aboutCardRef = useCursorSpotlight<HTMLDivElement>({ ease: 0.16 });
+
+  const readyCount = readyProjects.length;
+  const visibleReady = readyProjects.slice(0, MAX_READY_LINKS);
+  const moreReadyCount = readyCount - visibleReady.length;
 
   const hasAboutSection =
     company.aboutParagraphs.length > 0 ||
@@ -55,37 +66,78 @@ export function OverviewBento({
         </div>
 
         <div class="bento-grid">
-          <button
+          <div
             ref={orbCardRef}
-            type="button"
-            class="bento-orb-card reveal-on-scroll"
-            aria-pressed={activeStatus === 'released'}
-            onClick={() =>
-              onSelectStatus(activeStatus === 'released' ? '' : 'released')
+            class={
+              activeStatus === 'released'
+                ? 'bento-orb-card bento-orb-card--active reveal-on-scroll'
+                : 'bento-orb-card reveal-on-scroll'
             }
           >
             <span class="bento-orb-card__orb" aria-hidden="true" />
+            <span class="bento-orb-card__ring" aria-hidden="true" />
             <span class="bento-orb-card__scanlines" aria-hidden="true" />
 
             <div class="bento-orb-card__top">
               <span class="bento-orb-card__label">
-                <span class="status-dot status-dot--released" aria-hidden="true" />
+                <span
+                  class="status-dot status-dot--released"
+                  aria-hidden="true"
+                />
                 <span>Ready to use today</span>
               </span>
               <p class="bento-orb-card__hint">
                 Finished projects you can download or start using right away
               </p>
+
+              {visibleReady.length > 0 && (
+                <ul
+                  role="list"
+                  class="bento-ready-list"
+                  aria-label="Projects ready to use today"
+                >
+                  {visibleReady.map((project) => (
+                    <li key={project.id}>
+                      <a
+                        href={projectHref(project.id)}
+                        class="bento-ready-pill"
+                        dir="auto"
+                      >
+                        <span class="wrap-text">{project.name}</span>
+                        <ArrowRightIcon size={12} />
+                      </a>
+                    </li>
+                  ))}
+                  {moreReadyCount > 0 && (
+                    <li>
+                      <span class="bento-ready-pill bento-ready-pill--more">
+                        +{moreReadyCount} more
+                      </span>
+                    </li>
+                  )}
+                </ul>
+              )}
             </div>
 
             <div class="bento-orb-card__bottom">
               <span class="bento-pixel-num">{readyCount}</span>
-              <span class="bento-orb-card__cta">
-                {activeStatus === 'released'
-                  ? 'Showing ready →'
-                  : 'Show ready →'}
-              </span>
+              <button
+                type="button"
+                class="bento-orb-card__filter-btn"
+                aria-pressed={activeStatus === 'released'}
+                onClick={() =>
+                  onSelectStatus(activeStatus === 'released' ? '' : 'released')
+                }
+              >
+                <span>
+                  {activeStatus === 'released'
+                    ? 'Showing ready'
+                    : 'Filter ready'}
+                </span>
+                <ArrowRightIcon size={13} />
+              </button>
             </div>
-          </button>
+          </div>
 
           <div ref={darkCardRef} class="bento-dark-card reveal-on-scroll">
             <div class="bento-dark-card__hero">
@@ -189,7 +241,11 @@ export function OverviewBento({
                   )}
 
                   {company.links.length > 0 && (
-                    <ul role="list" class="invert-links-list" aria-label="Company links">
+                    <ul
+                      role="list"
+                      class="invert-links-list"
+                      aria-label="Company links"
+                    >
                       {company.links.map((link, index) => {
                         if (!link.isSafe || !link.href) {
                           return (

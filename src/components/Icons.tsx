@@ -111,17 +111,40 @@ export function BrandMark({ size = 20 }: { size?: number }) {
       aria-hidden="true"
       class="brand-mark"
     >
-      <rect width="24" height="24" fill="#C0512D" />
+      <rect width="24" height="24" rx="5" fill="#C0512D" />
       <rect
-        x="1"
-        y="1"
-        width="22"
-        height="22"
-        stroke="#E07B4F"
-        stroke-opacity="0.55"
+        x="0.75"
+        y="0.75"
+        width="22.5"
+        height="22.5"
+        rx="4.25"
+        stroke="#F5B494"
+        stroke-opacity="0.45"
         stroke-width="1"
       />
-      <path d="M6.5 17.5L17.5 6.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="square" />
+      <rect x="5.5" y="6" width="13" height="3.2" rx="1" fill="#FFFFFF" />
+      <rect x="5.5" y="11" width="9.5" height="3.2" rx="1" fill="#FFFFFF" fill-opacity="0.82" />
+      <rect x="5.5" y="16" width="6" height="2.6" rx="1" fill="#FFFFFF" fill-opacity="0.58" />
+    </svg>
+  );
+}
+
+export function SearchIcon({ size = 15, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class={className}
+    >
+      <circle cx="11" cy="11" r="7" />
+      <line x1="20" y1="20" x2="16.65" y2="16.65" />
     </svg>
   );
 }

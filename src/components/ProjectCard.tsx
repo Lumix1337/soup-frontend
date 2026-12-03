@@ -12,6 +12,7 @@ interface ProjectCardProps {
 }
 
 const MAX_CARD_HIGHLIGHTS = 3;
+const MAX_CARD_FEATURES = 3;
 const MAX_CARD_TAGS = 6;
 
 export function ProjectCard({
@@ -22,6 +23,14 @@ export function ProjectCard({
   const bodyRef = useCursorSpotlight<HTMLDivElement>({ ease: 0.16 });
   const detailUrl = projectHref(project.id);
   const visibleHighlights = project.highlights.slice(0, MAX_CARD_HIGHLIGHTS);
+  const visibleFeatures =
+    visibleHighlights.length === 0
+      ? project.features.slice(0, MAX_CARD_FEATURES)
+      : [];
+  const remainingFeatureCount =
+    visibleHighlights.length === 0
+      ? project.features.length - visibleFeatures.length
+      : 0;
   const visibleTags = project.tags.slice(0, MAX_CARD_TAGS);
   const remainingTagCount = project.tags.length - visibleTags.length;
 
@@ -130,6 +139,37 @@ export function ProjectCard({
                 </li>
               ))}
             </ul>
+          )}
+
+          {visibleFeatures.length > 0 && (
+            <div class="card-features-block card-features-block--compact">
+              <p class="card-features-block__label">Key parts</p>
+              <ul
+                role="list"
+                class="card-features-pills"
+                aria-label="Key capabilities"
+              >
+                {visibleFeatures.map((feature, fIndex) => (
+                  <li key={fIndex} class="card-feature-tile">
+                    {feature.title && (
+                      <span class="card-feature-tile__title wrap-text" dir="auto">
+                        {feature.title}
+                      </span>
+                    )}
+                    {feature.text && (
+                      <span class="card-feature-tile__text wrap-text" dir="auto">
+                        {feature.text}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {remainingFeatureCount > 0 && (
+                <p class="card-features-block__more">
+                  +{remainingFeatureCount} more inside full details
+                </p>
+              )}
+            </div>
           )}
 
           <div class="project-card__footer">

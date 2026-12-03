@@ -191,24 +191,22 @@ export function ProjectDetail({
                   <ul role="list" class="features-grid">
                     {project.features.map((feature, index) => (
                       <li key={index} class="feature-card reveal-on-scroll">
-                        <div class="feature-card__head">
+                        <div class="feature-card__top">
                           <span class="feature-card__index">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <span class="ember-sq" aria-hidden="true" />
                         </div>
-                        <div class="feature-card__body">
-                          {feature.title && (
-                            <h3 class="feature-card__title wrap-text" dir="auto">
-                              {feature.title}
-                            </h3>
-                          )}
-                          {feature.text && (
-                            <p class="feature-card__text wrap-text" dir="auto">
-                              {feature.text}
-                            </p>
-                          )}
-                        </div>
+                        {feature.title && (
+                          <h3 class="feature-card__title wrap-text" dir="auto">
+                            {feature.title}
+                          </h3>
+                        )}
+                        {feature.text && (
+                          <p class="feature-card__text wrap-text" dir="auto">
+                            {feature.text}
+                          </p>
+                        )}
                       </li>
                     ))}
                   </ul>

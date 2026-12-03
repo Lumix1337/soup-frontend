@@ -119,10 +119,12 @@ export function App() {
     [sortedProjects]
   );
 
-  const readyCount = useMemo(
-    () => sortedProjects.filter((p) => p.status.raw === 'released').length,
+  const readyProjects = useMemo(
+    () => sortedProjects.filter((p) => p.status.raw === 'released'),
     [sortedProjects]
   );
+
+  const readyCount = readyProjects.length;
 
   const facets = useMemo(() => extractFacets(sortedProjects), [sortedProjects]);
 
@@ -301,6 +303,7 @@ export function App() {
               company={company}
               projects={sortedProjects}
               readyCount={readyCount}
+              statusCounts={statusCounts}
               onJumpToProjects={handleJumpToProjects}
               sectionRef={(el) => {
                 heroRef.current = el;
@@ -311,7 +314,7 @@ export function App() {
             <OverviewBento
               company={company}
               totalProjects={sortedProjects.length}
-              readyCount={readyCount}
+              readyProjects={readyProjects}
               statusCounts={statusCounts}
               activeStatus={filters.status}
               onSelectStatus={handleSelectStatusFromBento}
@@ -357,6 +360,7 @@ export function App() {
                 {sortedProjects.length > 0 && (
                   <FilterBar
                     filters={filters}
+                    totalProjects={sortedProjects.length}
                     statusCounts={statusCounts}
                     categories={facets.categories}
                     tags={facets.tags}

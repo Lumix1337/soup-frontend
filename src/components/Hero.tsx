@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { attachCursorSpotlight } from '../data/motion';
-import type { NormalizedCompany, NormalizedProject } from '../data/types';
+import type {
+  NormalizedCompany,
+  NormalizedProject,
+  StatusCount,
+} from '../data/types';
 import { projectHref } from '../data/router';
 import { HeroBackdrop } from './HeroBackdrop';
 import { ArrowRightIcon, MailIcon } from './Icons';
@@ -9,6 +13,7 @@ interface HeroProps {
   company: NormalizedCompany;
   projects: NormalizedProject[];
   readyCount: number;
+  statusCounts: StatusCount[];
   onJumpToProjects: () => void;
   sectionRef?: (el: HTMLElement | null) => void;
 }
@@ -17,13 +22,15 @@ export function Hero({
   company,
   projects,
   readyCount,
+  statusCounts,
   onJumpToProjects,
   sectionRef,
 }: HeroProps) {
   const stageRef = useRef<HTMLElement>(null);
   const totalProjects = projects.length;
   const firstAbout = company.aboutParagraphs[0] ?? null;
-  const showQuickLineup = totalProjects > 0 && totalProjects <= 8;
+  const showGlanceCards = totalProjects > 0 && totalProjects <= 6;
+  const showSummaryStrip = totalProjects > 6 && statusCounts.length > 0;
 
   useEffect(() => {
     const el = stageRef.current;
@@ -124,38 +131,80 @@ export function Hero({
           </div>
         </div>
 
-        {showQuickLineup && (
+        {showGlanceCards && (
           <div class="hero-lineup">
             <p class="hero-lineup__label">
               <span class="ember-sq" aria-hidden="true" />
-              <span>Every project at a glance — click any to learn more</span>
+              <span>Every project at a glance — select any to learn more</span>
             </p>
-            <ul role="list" class="hero-lineup__list">
+            <ul role="list" class="hero-glance-grid">
               {projects.map((project) => (
-                <li key={project.id}>
+                <li key={project.id} class="hero-glance-grid__item">
                   <a
                     href={projectHref(project.id)}
-                    class="lineup-pill"
+                    class="hero-glance-card"
                     dir="auto"
                   >
+                    <div class="hero-glance-card__top">
+                      <span
+                        class={`hero-glance-card__status hero-glance-card__status--${project.status.tone}`}
+                      >
+                        <span
+                          class={`status-dot status-dot--${project.status.tone}`}
+                          aria-hidden="true"
+                        />
+                        <span class="wrap-text">{project.status.label}</span>
+                      </span>
+                      <ArrowRightIcon
+                        size={14}
+                        className="hero-glance-card__arrow"
+                      />
+                    </div>
+
+                    <div class="hero-glance-card__heading">
+                      <span class="hero-glance-card__name wrap-text">
+                        {project.name}
+                      </span>
+                      {project.category && (
+                        <span class="hero-glance-card__cat wrap-text">
+                          {project.category}
+                        </span>
+                      )}
+                    </div>
+
+                    {project.tagline && (
+                      <p class="hero-glance-card__tagline wrap-text">
+                        {project.tagline}
+                      </p>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {showSummaryStrip && (
+          <div class="hero-lineup">
+            <p class="hero-lineup__label">
+              <span class="ember-sq" aria-hidden="true" />
+              <span>Availability summary across all {totalProjects} projects</span>
+            </p>
+            <ul role="list" class="hero-lineup__list">
+              {statusCounts.map((item) => (
+                <li key={item.raw}>
+                  <span class="lineup-pill lineup-pill--static" dir="auto">
                     <span
-                      class={`status-dot status-dot--${project.status.tone}`}
+                      class={`status-dot status-dot--${item.tone}`}
                       aria-hidden="true"
                     />
-                    <span class="lineup-pill__name wrap-text">
-                      {project.name}
-                    </span>
-                    {project.category && (
-                      <span class="lineup-pill__cat wrap-text">
-                        · {project.category}
-                      </span>
-                    )}
+                    <span class="lineup-pill__name wrap-text">{item.label}</span>
                     <span
-                      class={`lineup-pill__status lineup-pill__status--${project.status.tone}`}
+                      class={`lineup-pill__status lineup-pill__status--${item.tone}`}
                     >
-                      · {project.status.label}
+                      · {item.count}
                     </span>
-                  </a>
+                  </span>
                 </li>
               ))}
             </ul>
