@@ -1,0 +1,365 @@
+:root {
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-sans: 'Geist Variable', 'Inter Cyrillic Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --font-pixel: 'Pixelify Sans Variable', 'Geist Mono Variable', monospace;
+
+  /* Spacing scale (0.25rem base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Layout & Radii */
+  --container-max: 76rem;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* ========================
+     Light Mode Palette
+     ======================== */
+  --background-light: #f6f4ef;
+  --surface-light: #ffffff;
+  --surface-2-light: #ece9e1;
+  --card-bg-light: #ffffff;
+  --card-head-light: #faf8f4;
+  --card-border-light: #dad6cc;
+
+  --foreground-light: #111214;
+  --hero-ink-light: #111214;
+  --hero-accent-light: #b8421e;
+  --muted-light: #4a4b50;
+
+  --accent-light: #c0512d;
+  --accent-hover-light: #a33e1e;
+  --accent-text-light: #9c3b1c;
+  --accent-bright-light: #c0512d;
+  --accent-soft-light: rgba(192, 81, 45, 0.09);
+  --accent-border-light: rgba(192, 81, 45, 0.42);
+  --accent-glow-light: rgba(192, 81, 45, 0.16);
+
+  --ok-light: #0d744d;
+  --ok-bright-light: #10b981;
+  --ok-bg-light: rgba(13, 116, 77, 0.09);
+  --ok-border-light: rgba(13, 116, 77, 0.38);
+  --ok-glow-light: rgba(16, 185, 129, 0.45);
+
+  --line-light: #e4e0d7;
+  --line-strong-light: #ccc7bc;
+  --line-control-light: #72716b;
+  --header-bg-light: rgba(246, 244, 239, 0.88);
+  --scanline-light: rgba(192, 81, 45, 0.045);
+  --hero-grid-light: rgba(17, 18, 20, 0.085);
+  --spot-primary-light: rgba(217, 95, 54, 0.24);
+  --spot-secondary-light: rgba(240, 165, 93, 0.14);
+  --spot-grid-light: rgba(192, 81, 45, 0.26);
+  --spot-card-light: rgba(217, 95, 54, 0.15);
+  --spot-card-grid-light: rgba(192, 81, 45, 0.14);
+
+  /* Inverted full-bleed Bento section (Dark obsidian contrast block in Light Mode) */
+  --invert-bg-light: #101114;
+  --invert-card-light: #17181d;
+  --invert-card-alt-light: #f6f4ef;
+  --invert-card-alt-fg-light: #101114;
+  --invert-card-alt-muted-light: #4a4b50;
+  --invert-fg-light: #f4f1ea;
+  --invert-muted-light: #a6a6b0;
+  --invert-border-light: #2a2c34;
+  --invert-accent-light: #f08a5d;
+  --invert-ok-light: #34d399;
+
+  --status-dev-bg-light: rgba(39, 69, 148, 0.09);
+  --status-dev-border-light: rgba(39, 69, 148, 0.38);
+  --status-dev-text-light: #223b7d;
+  --status-dev-dot-light: #2b4ca3;
+
+  --status-archived-bg-light: #eae7e0;
+  --status-archived-border-light: #bbb7ae;
+  --status-archived-text-light: #4a4b50;
+  --status-archived-dot-light: #6d6e73;
+
+  --status-custom-bg-light: rgba(107, 46, 153, 0.09);
+  --status-custom-border-light: rgba(107, 46, 153, 0.4);
+  --status-custom-text-light: #572480;
+  --status-custom-dot-light: #7c3aed;
+
+  /* ========================
+     Dark Mode Palette
+     ======================== */
+  --background-dark: #07080a;
+  --surface-dark: #0f1115;
+  --surface-2-dark: #15181e;
+  --card-bg-dark: #0e1014;
+  --card-head-dark: #13161b;
+  --card-border-dark: #22262e;
+
+  --foreground-dark: #f2efe9;
+  --hero-ink-dark: #f5f1ea;
+  --hero-accent-dark: #f08a5d;
+  --muted-dark: #9ea4b0;
+
+  --accent-dark: #c0512d;
+  --accent-hover-dark: #d95f36;
+  --accent-text-dark: #f08a5d;
+  --accent-bright-dark: #f08a5d;
+  --accent-soft-dark: rgba(240, 138, 93, 0.13);
+  --accent-border-dark: rgba(240, 138, 93, 0.42);
+  --accent-glow-dark: rgba(217, 95, 54, 0.28);
+
+  --ok-dark: #34d399;
+  --ok-bright-dark: #34d399;
+  --ok-bg-dark: rgba(52, 211, 153, 0.1);
+  --ok-border-dark: rgba(52, 211, 153, 0.38);
+  --ok-glow-dark: rgba(52, 211, 153, 0.7);
+
+  --line-dark: #191c22;
+  --line-strong-dark: #272b34;
+  --line-control-dark: #5f6674;
+  --header-bg-dark: rgba(7, 8, 10, 0.84);
+  --scanline-dark: rgba(240, 138, 93, 0.055);
+  --hero-grid-dark: rgba(240, 138, 93, 0.11);
+  --spot-primary-dark: rgba(240, 138, 93, 0.34);
+  --spot-secondary-dark: rgba(255, 196, 130, 0.15);
+  --spot-grid-dark: rgba(240, 138, 93, 0.38);
+  --spot-card-dark: rgba(240, 138, 93, 0.22);
+  --spot-card-grid-dark: rgba(240, 138, 93, 0.2);
+
+  /* Inverted full-bleed Bento section (Warm Ivory contrast block in Dark Mode — Büro rhythm!) */
+  --invert-bg-dark: #f3ece1;
+  --invert-card-dark: #faf6ef;
+  --invert-card-alt-dark: #0d0f13;
+  --invert-card-alt-fg-dark: #f3ece1;
+  --invert-card-alt-muted-dark: #a2a8b4;
+  --invert-fg-dark: #111214;
+  --invert-muted-dark: #494744;
+  --invert-border-dark: #d8cfc1;
+  --invert-accent-dark: #b8421e;
+  --invert-ok-dark: #0d744d;
+
+  --status-dev-bg-dark: rgba(122, 162, 247, 0.12);
+  --status-dev-border-dark: rgba(122, 162, 247, 0.42);
+  --status-dev-text-dark: #adc6ff;
+  --status-dev-dot-dark: #7aa2f7;
+
+  --status-archived-bg-dark: rgba(158, 164, 176, 0.1);
+  --status-archived-border-dark: #3d434f;
+  --status-archived-text-dark: #b9bfc9;
+  --status-archived-dot-dark: #888f9c;
+
+  --status-custom-bg-dark: rgba(192, 132, 252, 0.12);
+  --status-custom-border-dark: rgba(192, 132, 252, 0.44);
+  --status-custom-text-dark: #dcb8ff;
+  --status-custom-dot-dark: #c084fc;
+
+  /* Default semantic tokens (Light fallback) */
+  --background: var(--background-light);
+  --surface: var(--surface-light);
+  --surface-2: var(--surface-2-light);
+  --card-bg: var(--card-bg-light);
+  --card-head: var(--card-head-light);
+  --card-border: var(--card-border-light);
+  --foreground: var(--foreground-light);
+  --hero-ink: var(--hero-ink-light);
+  --hero-accent: var(--hero-accent-light);
+  --muted: var(--muted-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-text: var(--accent-text-light);
+  --accent-bright: var(--accent-bright-light);
+  --accent-soft: var(--accent-soft-light);
+  --accent-border: var(--accent-border-light);
+  --accent-glow: var(--accent-glow-light);
+  --ok: var(--ok-light);
+  --ok-bright: var(--ok-bright-light);
+  --ok-bg: var(--ok-bg-light);
+  --ok-border: var(--ok-border-light);
+  --ok-glow: var(--ok-glow-light);
+  --line: var(--line-light);
+  --line-strong: var(--line-strong-light);
+  --line-control: var(--line-control-light);
+  --header-bg: var(--header-bg-light);
+  --scanline: var(--scanline-light);
+  --hero-grid: var(--hero-grid-light);
+  --spot-primary: var(--spot-primary-light);
+  --spot-secondary: var(--spot-secondary-light);
+  --spot-grid: var(--spot-grid-light);
+  --spot-card: var(--spot-card-light);
+  --spot-card-grid: var(--spot-card-grid-light);
+
+  --invert-bg: var(--invert-bg-light);
+  --invert-card: var(--invert-card-light);
+  --invert-card-alt: var(--invert-card-alt-light);
+  --invert-card-alt-fg: var(--invert-card-alt-fg-light);
+  --invert-card-alt-muted: var(--invert-card-alt-muted-light);
+  --invert-fg: var(--invert-fg-light);
+  --invert-muted: var(--invert-muted-light);
+  --invert-border: var(--invert-border-light);
+  --invert-accent: var(--invert-accent-light);
+  --invert-ok: var(--invert-ok-light);
+
+  --status-dev-bg: var(--status-dev-bg-light);
+  --status-dev-border: var(--status-dev-border-light);
+  --status-dev-text: var(--status-dev-text-light);
+  --status-dev-dot: var(--status-dev-dot-light);
+  --status-archived-bg: var(--status-archived-bg-light);
+  --status-archived-border: var(--status-archived-border-light);
+  --status-archived-text: var(--status-archived-text-light);
+  --status-archived-dot: var(--status-archived-dot-light);
+  --status-custom-bg: var(--status-custom-bg-light);
+  --status-custom-border: var(--status-custom-border-light);
+  --status-custom-text: var(--status-custom-text-light);
+  --status-custom-dot: var(--status-custom-dot-light);
+
+  accent-color: var(--accent);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --background: var(--background-dark);
+    --surface: var(--surface-dark);
+    --surface-2: var(--surface-2-dark);
+    --card-bg: var(--card-bg-dark);
+    --card-head: var(--card-head-dark);
+    --card-border: var(--card-border-dark);
+    --foreground: var(--foreground-dark);
+    --hero-ink: var(--hero-ink-dark);
+    --hero-accent: var(--hero-accent-dark);
+    --muted: var(--muted-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-text: var(--accent-text-dark);
+    --accent-bright: var(--accent-bright-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --accent-border: var(--accent-border-dark);
+    --accent-glow: var(--accent-glow-dark);
+    --ok: var(--ok-dark);
+    --ok-bright: var(--ok-bright-dark);
+    --ok-bg: var(--ok-bg-dark);
+    --ok-border: var(--ok-border-dark);
+    --ok-glow: var(--ok-glow-dark);
+    --line: var(--line-dark);
+    --line-strong: var(--line-strong-dark);
+    --line-control: var(--line-control-dark);
+    --header-bg: var(--header-bg-dark);
+    --scanline: var(--scanline-dark);
+    --hero-grid: var(--hero-grid-dark);
+    --spot-primary: var(--spot-primary-dark);
+    --spot-secondary: var(--spot-secondary-dark);
+    --spot-grid: var(--spot-grid-dark);
+    --spot-card: var(--spot-card-dark);
+    --spot-card-grid: var(--spot-card-grid-dark);
+    --invert-bg: var(--invert-bg-dark);
+    --invert-card: var(--invert-card-dark);
+    --invert-card-alt: var(--invert-card-alt-dark);
+    --invert-card-alt-fg: var(--invert-card-alt-fg-dark);
+    --invert-card-alt-muted: var(--invert-card-alt-muted-dark);
+    --invert-fg: var(--invert-fg-dark);
+    --invert-muted: var(--invert-muted-dark);
+    --invert-border: var(--invert-border-dark);
+    --invert-accent: var(--invert-accent-dark);
+    --invert-ok: var(--invert-ok-dark);
+    --status-dev-bg: var(--status-dev-bg-dark);
+    --status-dev-border: var(--status-dev-border-dark);
+    --status-dev-text: var(--status-dev-text-dark);
+    --status-dev-dot: var(--status-dev-dot-dark);
+    --status-archived-bg: var(--status-archived-bg-dark);
+    --status-archived-border: var(--status-archived-border-dark);
+    --status-archived-text: var(--status-archived-text-dark);
+    --status-archived-dot: var(--status-archived-dot-dark);
+    --status-custom-bg: var(--status-custom-bg-dark);
+    --status-custom-border: var(--status-custom-border-dark);
+    --status-custom-text: var(--status-custom-text-dark);
+    --status-custom-dot: var(--status-custom-dot-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --background: light-dark(var(--background-light), var(--background-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+    --card-bg: light-dark(var(--card-bg-light), var(--card-bg-dark));
+    --card-head: light-dark(var(--card-head-light), var(--card-head-dark));
+    --card-border: light-dark(var(--card-border-light), var(--card-border-dark));
+    --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
+    --hero-ink: light-dark(var(--hero-ink-light), var(--hero-ink-dark));
+    --hero-accent: light-dark(var(--hero-accent-light), var(--hero-accent-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+    --accent-bright: light-dark(var(--accent-bright-light), var(--accent-bright-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+    --accent-glow: light-dark(var(--accent-glow-light), var(--accent-glow-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --ok-bright: light-dark(var(--ok-bright-light), var(--ok-bright-dark));
+    --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+    --ok-border: light-dark(var(--ok-border-light), var(--ok-border-dark));
+    --ok-glow: light-dark(var(--ok-glow-light), var(--ok-glow-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
+    --line-control: light-dark(var(--line-control-light), var(--line-control-dark));
+    --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+    --scanline: light-dark(var(--scanline-light), var(--scanline-dark));
+    --hero-grid: light-dark(var(--hero-grid-light), var(--hero-grid-dark));
+    --spot-primary: light-dark(var(--spot-primary-light), var(--spot-primary-dark));
+    --spot-secondary: light-dark(var(--spot-secondary-light), var(--spot-secondary-dark));
+    --spot-grid: light-dark(var(--spot-grid-light), var(--spot-grid-dark));
+    --spot-card: light-dark(var(--spot-card-light), var(--spot-card-dark));
+    --spot-card-grid: light-dark(var(--spot-card-grid-light), var(--spot-card-grid-dark));
+
+    --invert-bg: light-dark(var(--invert-bg-light), var(--invert-bg-dark));
+    --invert-card: light-dark(var(--invert-card-light), var(--invert-card-dark));
+    --invert-card-alt: light-dark(var(--invert-card-alt-light), var(--invert-card-alt-dark));
+    --invert-card-alt-fg: light-dark(var(--invert-card-alt-fg-light), var(--invert-card-alt-fg-dark));
+    --invert-card-alt-muted: light-dark(var(--invert-card-alt-muted-light), var(--invert-card-alt-muted-dark));
+    --invert-fg: light-dark(var(--invert-fg-light), var(--invert-fg-dark));
+    --invert-muted: light-dark(var(--invert-muted-light), var(--invert-muted-dark));
+    --invert-border: light-dark(var(--invert-border-light), var(--invert-border-dark));
+    --invert-accent: light-dark(var(--invert-accent-light), var(--invert-accent-dark));
+    --invert-ok: light-dark(var(--invert-ok-light), var(--invert-ok-dark));
+
+    --status-dev-bg: light-dark(var(--status-dev-bg-light), var(--status-dev-bg-dark));
+    --status-dev-border: light-dark(var(--status-dev-border-light), var(--status-dev-border-dark));
+    --status-dev-text: light-dark(var(--status-dev-text-light), var(--status-dev-text-dark));
+    --status-dev-dot: light-dark(var(--status-dev-dot-light), var(--status-dev-dot-dark));
+    --status-archived-bg: light-dark(var(--status-archived-bg-light), var(--status-archived-bg-dark));
+    --status-archived-border: light-dark(var(--status-archived-border-light), var(--status-archived-border-dark));
+    --status-archived-text: light-dark(var(--status-archived-text-light), var(--status-archived-text-dark));
+    --status-archived-dot: light-dark(var(--status-archived-dot-light), var(--status-archived-dot-dark));
+    --status-custom-bg: light-dark(var(--status-custom-bg-light), var(--status-custom-bg-dark));
+    --status-custom-border: light-dark(var(--status-custom-border-light), var(--status-custom-border-dark));
+    --status-custom-text: light-dark(var(--status-custom-text-light), var(--status-custom-text-dark));
+    --status-custom-dot: light-dark(var(--status-custom-dot-light), var(--status-custom-dot-dark));
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --line: CanvasText;
+    --line-strong: CanvasText;
+    --line-control: CanvasText;
+    --card-border: CanvasText;
+    --invert-border: CanvasText;
+    --accent-text: LinkText;
+  }
+}
