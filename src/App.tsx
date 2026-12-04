@@ -78,7 +78,8 @@ export function App() {
 
     async function load() {
       try {
-        const response = await fetch('./site.json', {
+        const siteUrl = new URL('./site.json', window.location.href);
+        const response = await fetch(siteUrl, {
           cache: 'no-cache',
           signal: controller.signal,
         });
@@ -86,7 +87,7 @@ export function App() {
           throw new Error(`Could not load site.json (HTTP ${response.status}).`);
         }
         const json: unknown = await response.json();
-        const normalized = normalizeSiteData(json);
+        const normalized = normalizeSiteData(json, siteUrl);
         setLoadState({ kind: 'ready', data: normalized });
       } catch (err) {
         if (controller.signal.aborted) return;

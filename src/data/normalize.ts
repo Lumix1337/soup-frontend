@@ -96,31 +96,22 @@ export function sanitizeEmailHref(email: string | null): string | null {
   return sanitizeHref(`mailto:${email}`);
 }
 
-export function sanitizeImageSrc(value: unknown): string | null {
+export function sanitizeImageSrc(value: unknown, siteUrl: URL): string | null {
   const raw = cleanString(value);
   if (!raw) return null;
 
-  const cleaned = raw.replace(/[\u0000-\u001F\u007F]/g, '').trim();
-  if (!cleaned || cleaned.startsWith('//')) return null;
-
-  // Explicit URL scheme (e.g. https:, http:, javascript:, data:)
-  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(cleaned)) {
-    try {
-      const parsed = new URL(cleaned);
-      if (!ALLOWED_IMAGE_PROTOCOLS.has(parsed.protocol)) {
-        return null;
-      }
-      return parsed.href;
-    } catch {
+  try {
+    const imageUrl = new URL(raw, siteUrl);
+    if (
+      !ALLOWED_IMAGE_PROTOCOLS.has(imageUrl.protocol) ||
+      imageUrl.origin !== siteUrl.origin
+    ) {
       return null;
     }
+    return imageUrl.href;
+  } catch {
+    return null;
   }
-
-  // Relative path to site.json (normalize leading "./" for consistent static resolution)
-  if (cleaned.startsWith('./') || cleaned.startsWith('/')) {
-    return cleaned;
-  }
-  return `./${cleaned}`;
 }
 
 export function normalizeStatus(value: unknown): StatusMeta {
@@ -323,7 +314,7 @@ function normalizeCompany(raw: unknown): NormalizedCompany {
   };
 }
 
-function normalizeProject(raw: unknown): NormalizedProject | null {
+function normalizeProject(raw: unknown, siteUrl: URL): NormalizedProject | null {
   if (!isRecord(raw)) return null;
   const id = cleanString(raw.id);
   const name = cleanString(raw.name);
@@ -345,7 +336,7 @@ function normalizeProject(raw: unknown): NormalizedProject | null {
     links: normalizeLinks(raw.links),
     highlights: normalizeHighlights(raw.highlights),
     features: normalizeFeatures(raw.features),
-    image: sanitizeImageSrc(raw.image),
+    image: sanitizeImageSrc(raw.image, siteUrl),
     parentId: cleanString(raw.parent),
     parentRef: null,
     childrenRefs: [],
@@ -363,7 +354,7 @@ function toReference(project: NormalizedProject): ProjectReference {
   };
 }
 
-export function normalizeSiteData(raw: unknown): NormalizedSiteData {
+export function normalizeSiteData(raw: unknown, siteUrl: URL): NormalizedSiteData {
   if (!isRecord(raw)) {
     throw new Error('Invalid site.json: expected a JSON object at the root.');
   }
@@ -376,7 +367,7 @@ export function normalizeSiteData(raw: unknown): NormalizedSiteData {
   const projectsById = new Map<string, NormalizedProject>();
 
   for (const item of rawProjects) {
-    const project = normalizeProject(item);
+    const project = normalizeProject(item, siteUrl);
     if (!project) continue;
     if (projectsById.has(project.id)) continue;
     projects.push(project);

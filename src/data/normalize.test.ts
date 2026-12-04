@@ -9,6 +9,8 @@ import {
   splitParagraphs,
 } from './normalize';
 
+const siteUrl = new URL('https://example.com/catalog/site.json');
+
 describe('sanitizeHref', () => {
   it('allows http, https, and mailto URLs', () => {
     expect(sanitizeHref('https://trysoup.dev/docs')).toBe('https://trysoup.dev/docs');
@@ -29,18 +31,22 @@ describe('sanitizeHref', () => {
 });
 
 describe('sanitizeImageSrc', () => {
-  it('normalizes relative paths and allows http/https URLs', () => {
-    expect(sanitizeImageSrc('images/soup-wall-mark.svg')).toBe('./images/soup-wall-mark.svg');
-    expect(sanitizeImageSrc('./images/logo.png')).toBe('./images/logo.png');
-    expect(sanitizeImageSrc('https://cdn.example.com/pic.png')).toBe('https://cdn.example.com/pic.png');
+  it('resolves relative paths against site.json and accepts same-origin URLs', () => {
+    expect(sanitizeImageSrc('images/soup-wall-mark.svg', siteUrl)).toBe('https://example.com/catalog/images/soup-wall-mark.svg');
+    expect(sanitizeImageSrc('./images/logo.png', siteUrl)).toBe('https://example.com/catalog/images/logo.png');
+    expect(sanitizeImageSrc('/images/logo.png', siteUrl)).toBe('https://example.com/images/logo.png');
+    expect(sanitizeImageSrc('https://example.com/pic.png', siteUrl)).toBe('https://example.com/pic.png');
   });
 
-  it('rejects unsafe schemes and protocol-relative URLs', () => {
-    expect(sanitizeImageSrc('javascript:alert(1)')).toBeNull();
-    expect(sanitizeImageSrc('data:image/svg+xml,<svg onload=alert(1)>')).toBeNull();
-    expect(sanitizeImageSrc('//evil.example.com/x.png')).toBeNull();
-    expect(sanitizeImageSrc('   ')).toBeNull();
-    expect(sanitizeImageSrc(null)).toBeNull();
+  it('rejects images from other origins, unsafe schemes, and blank values', () => {
+    expect(sanitizeImageSrc('https://cdn.example.com/pic.png', siteUrl)).toBeNull();
+    expect(sanitizeImageSrc('http://example.com/pic.png', siteUrl)).toBeNull();
+    expect(sanitizeImageSrc('//cdn.example.com/pic.png', siteUrl)).toBeNull();
+    expect(sanitizeImageSrc(String.raw`/\cdn.example.com/pic.png`, siteUrl)).toBeNull();
+    expect(sanitizeImageSrc('javascript:alert(1)', siteUrl)).toBeNull();
+    expect(sanitizeImageSrc('data:image/png,abc', siteUrl)).toBeNull();
+    expect(sanitizeImageSrc('   ', siteUrl)).toBeNull();
+    expect(sanitizeImageSrc(null, siteUrl)).toBeNull();
   });
 });
 
@@ -59,7 +65,7 @@ describe('splitParagraphs', () => {
 
 describe('normalizeSiteData with real site.json', () => {
   it('normalizes company, projects, and parent-child links accurately', () => {
-    const data = normalizeSiteData(realSite);
+    const data = normalizeSiteData(realSite, siteUrl);
 
     expect(data.company.name).toBe('Soup');
     expect(data.company.aboutParagraphs).toHaveLength(2);
@@ -77,13 +83,13 @@ describe('normalizeSiteData with real site.json', () => {
     expect(layerStreaming?.parentRef?.name).toBe('Soup CLI');
 
     const soupWall = data.projectsById.get('soup-wall');
-    expect(soupWall?.image).toBe('./images/soup-wall-mark.svg');
+    expect(soupWall?.image).toBe('https://example.com/catalog/images/soup-wall-mark.svg');
   });
 });
 
 describe('normalizeSiteData with site.stress.json', () => {
   it('handles XSS payloads, orphan parents, unknown statuses, nulls, and i18n cleanly', () => {
-    const data = normalizeSiteData(stressSite);
+    const data = normalizeSiteData(stressSite, siteUrl);
 
     expect(data.company.name).toBe('Acme Labs');
     expect(data.projects).toHaveLength(18);
@@ -149,7 +155,7 @@ describe('normalizeSiteData with site.stress.json', () => {
           unknown_extra_field: 'ignored',
         },
       ],
-    });
+    }, siteUrl);
 
     const p1 = data.projectsById.get('p1');
     expect(p1?.tags).toEqual(['AI', 'Local']);
@@ -158,7 +164,7 @@ describe('normalizeSiteData with site.stress.json', () => {
   });
 
   it('detects recognizable social and platform brands from safe URLs and labels', () => {
-    const data = normalizeSiteData(realSite);
+    const data = normalizeSiteData(realSite, siteUrl);
     expect(data.company.links.map((l) => [l.label, l.brand])).toEqual([
       ['GitHub', 'github'],
       ['Discord', 'discord'],

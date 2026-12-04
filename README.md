@@ -2,6 +2,8 @@
 
 A data-driven static showcase that loads all company and project content at runtime from `./site.json`, works completely offline with zero external requests, and supports hash routing (`/#/projects/<id>`).
 
+[Live demo](https://lumix1337.github.io/soup-frontend/)
+
 ## Build `dist` in one command
 
 ```bash

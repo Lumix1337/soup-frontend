@@ -2884,28 +2884,19 @@ a.safe-link--block:hover {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes scroll-bidirectional {
       0% {
-        opacity: 0.06;
         transform: perspective(1000px)
           translate3d(var(--scroll-x, 0px), 72px, 0)
           scale(0.91)
           rotateX(7deg);
       }
-      20% {
-        opacity: 1;
-        transform: perspective(1000px)
-          translate3d(0, 0, 0)
-          scale(1)
-          rotateX(0deg);
-      }
+      20%,
       80% {
-        opacity: 1;
         transform: perspective(1000px)
           translate3d(0, 0, 0)
           scale(1)
           rotateX(0deg);
       }
       100% {
-        opacity: 0.1;
         transform: perspective(1000px)
           translate3d(calc(var(--scroll-x, 0px) * -0.45), -52px, 0)
           scale(0.92)
@@ -2915,19 +2906,13 @@ a.safe-link--block:hover {
 
     @keyframes scroll-bidirectional-tall {
       0% {
-        opacity: 0.08;
         transform: perspective(1000px) translate3d(0, 58px, 0) scale(0.94);
       }
-      13% {
-        opacity: 1;
-        transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
-      }
+      13%,
       87% {
-        opacity: 1;
         transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
       }
       100% {
-        opacity: 0.12;
         transform: perspective(1000px) translate3d(0, -44px, 0) scale(0.95);
       }
     }
@@ -2974,22 +2959,18 @@ a.safe-link--block:hover {
 
     @keyframes hero-content-exit {
       from {
-        opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
       }
       to {
-        opacity: 0.1;
         transform: translate3d(0, -58px, 0) scale(0.93);
       }
     }
 
     @keyframes hero-lineup-exit {
       from {
-        opacity: 1;
         transform: translate3d(0, 0, 0);
       }
       to {
-        opacity: 0.14;
         transform: translate3d(0, -32px, 0);
       }
     }
@@ -3074,11 +3055,9 @@ a.safe-link--block:hover {
 
     @keyframes footer-element-rise {
       from {
-        opacity: 0;
         transform: translate3d(0, 32px, 0) scale(0.96);
       }
       to {
-        opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
       }
     }
@@ -3169,11 +3148,8 @@ a.safe-link--block:hover {
     .accent-footer[data-reveal-fallback='true'] .accent-footer__tagline,
     .accent-footer[data-reveal-fallback='true'] .accent-footer__actions,
     .accent-footer[data-reveal-fallback='true'] .accent-footer__bottom {
-      opacity: 0;
       transform: translate3d(0, 22px, 0);
-      transition:
-        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .accent-footer[data-reveal-fallback='true'] .accent-footer__tagline {
@@ -3202,17 +3178,14 @@ a.safe-link--block:hover {
 
   @supports not ((animation-timeline: view()) and (animation-range: entry)) {
     .reveal-on-scroll[data-reveal-fallback='true'] {
-      opacity: 0.08;
       translate: 0 28px;
       scale: 0.98;
       transition:
-        opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
         translate 620ms cubic-bezier(0.22, 1, 0.36, 1),
         scale 620ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-on-scroll[data-reveal-fallback='true'][data-revealed='true'] {
-      opacity: 1;
       translate: 0 0;
       scale: 1;
     }

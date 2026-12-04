@@ -9,6 +9,8 @@ import {
   filterProjects,
 } from './catalog';
 
+const siteUrl = new URL('http://127.0.0.1:8000/site.json');
+
 describe('sortProjects', () => {
   it('orders released first, then beta, in_development, custom, archived, with featured boosted within each status', () => {
     const data = normalizeSiteData({
@@ -23,7 +25,7 @@ describe('sortProjects', () => {
         { id: 'rel-plain', name: 'Released Plain', status: 'released', featured: false },
         { id: 'rel-feat', name: 'Released Featured', status: 'released', featured: true },
       ],
-    });
+    }, siteUrl);
 
     const sorted = sortProjects(data.projects);
     expect(sorted.map((p) => p.id)).toEqual([
@@ -40,7 +42,7 @@ describe('sortProjects', () => {
 
 describe('computeStatusCounts', () => {
   it('tallies known and custom statuses in readiness order', () => {
-    const data = normalizeSiteData(stressSite);
+    const data = normalizeSiteData(stressSite, siteUrl);
     const counts = computeStatusCounts(data.projects);
 
     const total = counts.reduce((sum, item) => sum + item.count, 0);
@@ -52,7 +54,7 @@ describe('computeStatusCounts', () => {
 
 describe('extractFacets and filterProjects', () => {
   it('extracts sorted unique categories and tags', () => {
-    const data = normalizeSiteData(realSite);
+    const data = normalizeSiteData(realSite, siteUrl);
     const facets = extractFacets(data.projects);
 
     expect(facets.categories).toEqual(['Desktop app', 'Developer tool', 'Research', 'Security']);
@@ -76,7 +78,7 @@ describe('extractFacets and filterProjects', () => {
       schema: 1,
       company: { name: 'Forty Inc' },
       projects: manyProjects,
-    });
+    }, siteUrl);
 
     const all = filterProjects(data.projects, { query: '', status: '', category: '', tag: '' });
     expect(all).toHaveLength(40);
